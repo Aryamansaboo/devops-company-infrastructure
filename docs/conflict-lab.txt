@@ -1,0 +1,2 @@
+SSH policy: require public-key authentication, verify a second session before disabling passwords, and retain console recovery access.
+Firewall policy: allow only SSH, HTTP and HTTPS inbound.
