@@ -7,7 +7,7 @@ home=$(getent passwd "$admin" | cut -d: -f6)
 keys="$home/.ssh/authorized_keys"
 [[ -s "$keys" ]] || { echo "Install and test SSH public key first" >&2; exit 1; }
 ssh-keygen -lf "$keys" >/dev/null
-[[ "${CONFIRM_UFW_RESET:-NO}" == YES ]] || { echo "Set CONFIRM_UFW_RESET=YES after reviewing existing firewall rules" >&2; exit 1; }
+[[ "${CONFIRM_UFW_RESET:-NO}" == YES ]] || { echo "Set CONFIRM_UFW_RESET=YES only after reviewing existing firewall rules" >&2; exit 1; }
 install -d -m 0755 /etc/ssh/sshd_config.d
 cat >/etc/ssh/sshd_config.d/99-devops-hardening.conf <<'EOF'
 PubkeyAuthentication yes
@@ -16,6 +16,9 @@ KbdInteractiveAuthentication no
 PermitRootLogin no
 EOF
 sshd -t
+ufw --force reset
+ufw default deny incoming
+ufw default allow outgoing
 ufw allow OpenSSH
 ufw allow 80/tcp
 ufw allow 443/tcp
