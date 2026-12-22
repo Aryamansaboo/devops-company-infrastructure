@@ -1,0 +1,10 @@
+[Unit]
+Description=DevOps application resource and health check
+After=devopsapp.service
+
+[Service]
+Type=oneshot
+User=devopsapp
+Group=devopsapp
+EnvironmentFile=/etc/devopsapp/app.env
+ExecStart=/opt/devopsapp/scripts/monitor.sh
