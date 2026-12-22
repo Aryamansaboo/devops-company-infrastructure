@@ -1,0 +1,11 @@
+[Unit]
+Description=Run DevOps application monitor periodically
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=devopsapp-monitor.service
+
+[Install]
+WantedBy=timers.target
