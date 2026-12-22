@@ -1,0 +1,24 @@
+[Unit]
+Description=Company Infrastructure Demo Web Application
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=devopsapp
+Group=devopsapp
+WorkingDirectory=/opt/devopsapp
+EnvironmentFile=/etc/devopsapp/app.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/devopsapp/venv/bin/gunicorn --config /opt/devopsapp/config/gunicorn.conf.py wsgi:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/devopsapp
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
