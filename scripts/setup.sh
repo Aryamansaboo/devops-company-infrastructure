@@ -33,7 +33,9 @@ install -d -o "$USER_NAME" -g "$USER_NAME" -m 0750 "$LOGDIR"
 
 install -o root -g "$USER_NAME" -m 0640 "$ROOT/app/__init__.py" "$DEST/app/__init__.py"
 install -o root -g "$USER_NAME" -m 0640 "$ROOT/wsgi.py" "$ROOT/requirements.txt" "$DEST/"
-install -o root -g "$USER_NAME" -m 0640 "$ROOT/config/gunicorn.conf.py" "$DEST/config/"\ninstall -o root -g "$USER_NAME" -m 0640 "$ROOT/config/nginx.conf.template" "$DEST/config/"\ninstall -o root -g "$USER_NAME" -m 0750 "$ROOT/scripts/secure-server.sh" "$DEST/scripts/secure-server.sh"
+install -o root -g "$USER_NAME" -m 0640 "$ROOT/config/gunicorn.conf.py" "$DEST/config/"
+install -o root -g "$USER_NAME" -m 0640 "$ROOT/config/nginx.conf.template" "$DEST/config/"
+install -o root -g "$USER_NAME" -m 0750 "$ROOT/scripts/secure-server.sh" "$DEST/scripts/secure-server.sh"
 install -o root -g "$USER_NAME" -m 0750 "$ROOT/scripts/monitor.sh" "$DEST/scripts/monitor.sh"
 
 if [[ ! -e "$CONF/app.env" ]]; then
