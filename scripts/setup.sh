@@ -15,7 +15,7 @@ CONF=/etc/devopsapp
 LOGDIR=/var/log/devopsapp
 export DEBIAN_FRONTEND=noninteractive
 
-for path in app/__init__.py wsgi.py requirements.txt config/app.env.example config/gunicorn.conf.py config/nginx.conf.template scripts/monitor.sh systemd/devopsapp.service systemd/devopsapp-monitor.service systemd/devopsapp-monitor.timer; do
+for path in app/__init__.py wsgi.py requirements.txt config/app.env.example config/gunicorn.conf.py config/nginx.conf.template scripts/monitor.sh scripts/secure-server.sh systemd/devopsapp.service systemd/devopsapp-monitor.service systemd/devopsapp-monitor.timer; do
   [[ -f "$ROOT/$path" ]] || die "Required repository file is missing: $path"
 done
 
